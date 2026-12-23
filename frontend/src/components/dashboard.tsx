@@ -227,7 +227,7 @@ export function Dashboard() {
     <main className="mx-auto max-w-[1440px] px-4 py-6 md:px-6">
       <header className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="kicker">Static field snapshot · Ball tree join</p>
+          <p className="kicker">Weekly automated AWS pipeline · Ball tree join</p>
           <h1 className="mt-1 font-mono text-3xl font-medium tracking-tight text-ice">Beaver Watershed</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted">
             Weekly-automated AWS data engineering pipeline that spatially joins GBIF beaver sighting records with USGS water quality data (dissolved oxygen, temperature, pH, turbidity) to identify anomalous monitoring stations near beaver habitat.
