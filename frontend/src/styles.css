@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #04131c;
+  --color-surface: #071e2c;
+  --color-panel: #0b2a3c;
+  --color-line: #1a5270;
+  --color-cyan: #3ddcff;
+  --color-glow: #7ee7ff;
+  --color-ice: #d7f6ff;
+  --color-muted: #7ea8bc;
+  --color-good: #3dffb0;
+  --color-bad: #ff4d6a;
+  --color-warn: #ffb020;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-lg: 0.9rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-ice);
+    font-family: var(--font-sans);
+  }
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(61, 220, 255, 0.08), transparent 55%),
+    linear-gradient(rgba(61, 220, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 220, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  min-height: 100vh;
+}
+
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 52, 74, 0.55), rgba(7, 30, 44, 0.92));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(126, 231, 255, 0.12),
+    0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--color-cyan);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.panel::before {
+  top: 6px;
+  left: 6px;
+  border-width: 1px 0 0 1px;
+}
+
+.panel::after {
+  right: 6px;
+  bottom: 6px;
+  border-width: 0 1px 1px 0;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  font-size: 0.72rem;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  color: var(--color-glow);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  accent-color: var(--color-cyan);
+  width: 100%;
+}
+
+.leaflet-container {
+  background: #041018;
+  font-family: var(--font-sans);
+  border-radius: 0.7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
